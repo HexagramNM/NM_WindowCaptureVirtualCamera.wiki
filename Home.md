@@ -1,0 +1,5 @@
+# NM_WindowCaptureVirtualCamera wikiへようこそ
+
+このWikiではNM_WindowCaputureVirtualCameraをライブラリとして使用する方法や、関連する仮想カメラやウィンドウキャプチャの知見をまとめています。
+
+現在工事中です。今後ページを増やしていく予定です。
