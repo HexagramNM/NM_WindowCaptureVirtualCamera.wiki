@@ -6,4 +6,6 @@
 
 ## 目次
 
-[システムの概要](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SystemOverview)
+- [システムの概要](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SystemOverview)
+
+- [別のツールの開発にNM_WindowCaptureVirutalCameraを使用する](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/UseInYourTool)

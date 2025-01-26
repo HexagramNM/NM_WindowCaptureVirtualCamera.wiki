@@ -44,6 +44,17 @@ NM_WindowCaptureVirtualCameraは以下の4つから構成されており、図�
 
 ## 昔に書いたQiita記事の内容からの変更点
 
+- **DirectShowのインクルードファイルのリポジトリ**
+
+    こちらの記事では、DirectShow開発に必要なインクルードファイルなど含むソースコードを、ミラーリングされたリポジトリから取得しておりました。
+
+    [DirectShowで仮想カメラを自作しよう](https://qiita.com/HexagramNM/items/2311f025f3af758c83a0#%E3%82%B3%E3%83%B3%E3%83%91%E3%82%A4%E3%83%AB%E3%81%AB%E5%BF%85%E8%A6%81%E3%81%AA%E3%82%A4%E3%83%B3%E3%82%AF%E3%83%AB%E3%83%BC%E3%83%89%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%8C%E8%A6%8B%E3%81%A4%E3%81%8B%E3%82%89%E3%81%AA%E3%81%84)
+
+    この記事のコメントで教えていただきましたが、Microsoftさんが公式でそれらのファイルのリポジトリを出していたので、そのリポジトリにあるファイルを使用するように変更しました。
+
+    [microsoft/Windows-classic-samples](https://github.com/microsoft/Windows-classic-samples)
+
+
 - **ウィンドウキャプチャと仮想カメラの分離**
 
     こちらの記事では、仮想カメラのコードとウィンドウキャプチャのコードをひとまとめにしており、DirectShowの仮想カメラからキャプチャ処理を呼び出していました。
