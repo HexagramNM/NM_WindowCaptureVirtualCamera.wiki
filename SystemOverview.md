@@ -27,6 +27,7 @@ NM_WindowCaptureVirtualCameraは以下の4つから構成されており、図�
 
 - **NM_WindowCapture**
     - WinRTのWindowsGraphicsCapture APIを使用したウィンドウピッカー処理、ウィンドウキャプチャ処理
+        - 参考：[WinRTのWindowsGraphicsCaptureAPIでキャプチャしたウィンドウをDirectShowで自作した仮想カメラに映そう](https://qiita.com/HexagramNM/items/8493350d40608433421c)
     - キャプチャされたウィンドウの位置調整、トリミング処理（DirectXで共有テクスチャにオフスクリーンレンダリングしています。）
         - 参考：[DirectXとMediaFoundation仮想カメラとの効率の良い連携](https://qiita.com/HexagramNM/items/66895f843d12e4ebd203)
     - DirectXの共有テクスチャとして、キャプチャされたウィンドウを仮想カメラに共有
@@ -35,12 +36,14 @@ NM_WindowCaptureVirtualCameraは以下の4つから構成されており、図�
 - **NM_WCVCam_DS**
     - NM_WindowCaptureから共有されたDirectXの共有テクスチャを取得
     - DirectShowの仮想カメラの仕組みで共有テクスチャにあるキャプチャウィンドウを映像のサンプルとして送信
-        - 共有テクスチャから映像サンプルを取り出す際に、Compute Shaderで効率よくデータを取り出す
+        - DirectShow仮想カメラに関する記事：[DirectShowで仮想カメラを自作しよう](https://qiita.com/HexagramNM/items/2311f025f3af758c83a0)
+    - 共有テクスチャから映像サンプルを取り出す際に、Compute Shaderで効率よくデータを取り出す
         - 参考：[ComputeShaderでの最適化例: DirectShowの仮想カメラ](https://qiita.com/HexagramNM/items/b75ca3894b88bdaf1c0b)
 
 - **NM_WCVCam_MF**
     - NM_WindowCaptureから共有されたDirectXの共有テクスチャを取得
     - MediaFoundationの仮想カメラの仕組みで共有テクスチャにあるキャプチャウィンドウを映像のサンプルとして送信
+        - MediaFoundation仮想カメラに関する記事：[MediaFoundationの仮想カメラで、キャプチャしたウィンドウを映してみた](https://qiita.com/HexagramNM/items/52f5442f26dce89d3502)
 
 ## 昔に書いたQiita記事の内容からの変更点
 
@@ -69,7 +72,9 @@ NM_WindowCaptureVirtualCameraは以下の4つから構成されており、図�
 
         - 参考：[コンパイル時の注意点](https://qiita.com/HexagramNM/items/8493350d40608433421c#%E3%82%B3%E3%83%B3%E3%83%91%E3%82%A4%E3%83%AB%E6%99%82%E3%81%AE%E6%B3%A8%E6%84%8F%E7%82%B9)
 
-    この分離により、結果としてピッカーの起動処理も仮想カメラから分離されることになりました。
+    この分離により、結果としてピッカーの起動処理も仮想カメラから分離されることになりました。また、元々の記事ではピッカーを開く時に新たにウィンドウを作り、ピッカーと紐づけておりました。しかし、今回のNM_WindowCaptureVirtualCameraにはGUIウィンドウがあるため、新たにウィンドウを作ることはせず、このGUIウィンドウをピッカーに紐づけております。
+
+    分離とは関係ない修正ですが、元々の記事では`GraphicsCapturePicker.PickSingleItem`からの返り値を受け取り、タスクの状態確認や選択されたウィンドウの取得を仮想カメラ側のメインループ（`FillBuffer`メソッド）で独自に行っていました。今回、選択されたウィンドウを`co_await`で受け取るようにし、独自実装していた処理は除去しました。（当時も適切に排他処理すれば、`co_await`で対応できたように思います。）`co_await`が使用できるように、Visual Studioのプロジェクト側で`/await`のオプションを追加しております。
 
 
 - **オフスクリーンレンダリングと仮想カメラの分離**
