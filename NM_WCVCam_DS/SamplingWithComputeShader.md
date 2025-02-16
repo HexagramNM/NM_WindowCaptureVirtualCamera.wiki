@@ -14,7 +14,7 @@ DirectShowの仮想カメラで映像フレームのピクセルデータを送�
 
 DirectShowでは直接DirectXのテクスチャを渡すことはできないため、一度CPU上にピクセルデータをコピーすることになります。コピーしてからCPU上で上記の変換処理を行うこともできますが、 **DirectXのコンピュートシェーダを使うことで、CPUにピクセルデータをコピーする前にGPU上で変換処理を行うことができます。** GPU上で並列に処理され、効率よく変換処理を行うことができます。
 
-このコンピュートシェーダではDirectXのデバイス、デバイスコンテキストを使用します。詳細は[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WindowCapture/WinRT_WindowsGraphicsCaptureAPI)をご覧ください。以降のコードでは、デバイスは`_dxDevice`、デバイスコンテキストは`_dxDeviceContext`の変数に入っているものとします。
+このコンピュートシェーダではDirectXのデバイス、デバイスコンテキストを使用します。詳細は[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/WinRT_WindowsGraphicsCapture)をご覧ください。以降のコードでは、デバイスは`_dxDevice`、デバイスコンテキストは`_dxDeviceContext`の変数に入っているものとします。
 
 コードの詳細（変数の型など）については[`NM_WCVCam_DS/NMVCamFilter.h`](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/blob/main/NM_WCVCam_DS/NMVCamFilter.h)や[`NM_WCVCam_DS/NMVCamPin.cpp`](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/blob/main/NM_WCVCam_DS/NMVCamPin.cpp)をご覧ください。
 
@@ -33,21 +33,21 @@ DirectShowでは直接DirectXのテクスチャを渡すことはできないた
 
 それぞれの関係を図示すると以下のような感じになります。（イメージで描いているので、少々厳密性に欠けるところはありますが）
 
-![ComputeShaderFlow.jpg](../Assets/ComputeShaderFlow.jpg)
+![ComputeShaderFlow.jpg](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/Assets/ComputeShaderFlow.jpg)
 
 
 ### 入力となる共有テクスチャ
 
-NM_WindowCaptureで作成している、キャプチャしたウィンドウ画像を含むテクスチャを入力に使うため、その取得が必要です。DirectXのデバイスにある`OpenSharedResourceByName`を使用すれば、取得することができます。詳しくは[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WindowCapture/SharedTexture#共有テクスチャの取得)をご覧ください。
+NM_WindowCaptureで作成している、キャプチャしたウィンドウ画像を含むテクスチャを入力に使うため、その取得が必要です。DirectXのデバイスにある`OpenSharedResourceByName`を使用すれば、取得することができます。詳しくは[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SharedTexture#共有テクスチャの取得)をご覧ください。
 
-また、共有テクスチャは他プロセスからアクセスされうるため、**映像サンプル取得時にあらかじめmutexを取得し、排他処理を行う必要もあります。** 詳しくは[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WindowCapture/SharedTexture#プロセス間の排他処理)をご覧ください。
+また、共有テクスチャは他プロセスからアクセスされうるため、**映像サンプル取得時にあらかじめmutexを取得し、排他処理を行う必要もあります。** 詳しくは[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SharedTexture#プロセス間の排他処理)をご覧ください。
 
 
 ### シェーダリソースビュー
 
 入力となる共有テクスチャをコンピュートシェーダに紐づけるためのものです。
 
-シェーダリソースビューの作成やデバイスコンテキストへの設定は、コンピュートシェーダを実行するたびに行います。これはウィンドウキャプチャが起動しておらず、共有テクスチャを取得できない場合、"No Signal"と書かれたテクスチャに入力を切り替え売るためです。初回だけの実行だとこの切り替えに対応できません。
+シェーダリソースビューの作成やデバイスコンテキストへの設定は、コンピュートシェーダを実行する度に行います。これはウィンドウキャプチャが起動しておらず、共有テクスチャを取得できない場合、"No Signal"と書かれたテクスチャに入力を切り替えることがあるためです。初回だけの実行だとこの切り替えができません。
 
 - シェーダリソースビューの作成
 
@@ -124,7 +124,7 @@ const char* hlslFormatterCode =
 
 - `MiscFlags`: `D3D11_RESOURCE_MISC_BUFFER_ALLOW_RAW_VIEWS`に指定
 
-  コンピュートシェーダ上でバッファを`RWByteAddressBuffer`でアクセスできるようにし、バイト単位でデータを描き込めるようにするための設定
+  コンピュートシェーダ上でバッファを`RWByteAddressBuffer`でアクセスできるようにし、バイト単位でデータを書き込めるようにするための設定
 
 GPU上のバッファは最初に一度作成しておく必要があります。
 
@@ -145,7 +145,7 @@ _dxDevice->CreateBuffer(&bufferDesc, nullptr, _gpuFormatterBuffer.put());
 
 ### Unordered Access View
 
-GPU上のバッファはコンピュートシェーダで処理する際に、GPUの複数スレッドから読み書きが行われます。その際に競合なくGPU上のバッファにアクセスできるようにするためのものが、Unordered Access Viewです。（[ドキュメント](https://learn.microsoft.com/ja-jp/windows/win32/direct3d11/typed-unordered-access-view-loads)）ここでいうUnorderd Accessというのは、複数スレッドから順序を問わずに読み書きのアクセスがされることを指すようです。
+GPU上のバッファはコンピュートシェーダで処理する際に、GPUの複数スレッドから読み書きが行われます。その際に競合なくGPU上のバッファにアクセスできるようにするためのものが、Unordered Access Viewです（[ドキュメント](https://learn.microsoft.com/ja-jp/windows/win32/direct3d11/typed-unordered-access-view-loads)）。ここでいうUnordered Accessというのは、複数スレッドから順序を問わずに読み書きのアクセスがされることを指すようです。
 
 このUnordered Access Viewの作成とデバイスコンテキストへの設定は最初に一度行う必要があります。
 
@@ -190,7 +190,7 @@ _dxDevice->CreateBuffer(&bufferDesc, nullptr, _cpuSampleBuffer.put());
 
 ## コンピュートシェーダの実行
 
-コンピュートシェーダはデバイスコンテキストの`Dispatch`メソッドを呼び出すことで実行されます。詳細は後述しますが、コンピュートシェーダでは、処理を行うのにいくつのスレッドを使用するかがシェーダコード内で指定されています。この`Dispatch`メソッドの引数はシェーダコードで指定された複数スレッドのグループをいくつ実行するかを指定するものとなります。
+コンピュートシェーダはデバイスコンテキストの`Dispatch`メソッドを呼び出すことで実行されます。詳細は後述しますが、コンピュートシェーダでは、処理を行うのに使用するスレッドの数をシェーダコード内で指定します。この`Dispatch`メソッドの引数はシェーダコードで指定された複数スレッドのグループをいくつ実行するかを指定するものとなります。
 
 `Dispatch(gx, gy, gz)`と指定した場合はスレッドグループを`gx` × `gy` × `gz`の数だけ実行することになります。（さらにそれぞれのスレッドグループはシェーダコードで指定された数だけのスレッドをもつことになります。）
 
@@ -278,13 +278,13 @@ void formatterMain(uint3 dispatchThreadId: SV_DispatchThreadID)
 
 <br>
 
-dispatchThreadIdはそれぞれのスレッドのIDにあたるもので、x, y, zに対応した3つの整数値からなります。簡単にいうと、`numthread`の引数とデバイスコンテキストの`Dispatch`の引数に応じて下記のような範囲でx, y, zの整数値を取り、全ての組み合わせに対して1回ずつコンピュートシェーダの処理が走ります。
+dispatchThreadIdはそれぞれのスレッドのIDにあたるもので、x, y, zに対応した3つの整数値からなります。簡単にいうと、`numthreads`の引数とデバイスコンテキストの`Dispatch`の引数に応じて下記のような範囲でx, y, zの整数値を取り、全ての組み合わせに対して1回ずつコンピュートシェーダの処理が走ります。
 
-|  | `[numthread(tx, ty, tz)]`, `Dispatch(gx, gy, gz)`の場合 | `[numthread(20, 20, 1)]`, `Dispatch(24, 54, 1)`の場合 |
+|  | `[numthreads(tx, ty, tz)]`, `Dispatch(gx, gy, gz)`の場合 | `[numthreads(20, 20, 1)]`, `Dispatch(24, 54, 1)`の場合 |
 |:---:|:---:|:---:|
-| x成分 | 0 ~ (tx × gx - 1) | 0 ~ 479 |
-| y成分 | 0 ~ (ty × gy - 1) | 0 ~ 1079 |
-| z成分 | 0 ~ (tz × gz - 1) | 0 ~ 0 |
+| x成分 | 0 ~ (`tx` × `gx` - 1) | 0 ~ 479 |
+| y成分 | 0 ~ (`ty` × `gy` - 1) | 0 ~ 1079 |
+| z成分 | 0 ~ (`tz` × `gz` - 1) | 0 ~ 0 |
 
 <br>
 
