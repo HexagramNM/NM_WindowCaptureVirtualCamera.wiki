@@ -852,4 +852,6 @@ int GetCapturePreviewHeight();
 
 </details>
 
+<br>
+
 [戻る](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/Home)
