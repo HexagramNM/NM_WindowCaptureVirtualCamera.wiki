@@ -14,21 +14,21 @@
 
 - NM_WindowCaptureの解説
 
-    - [WinRTのWindowsGraphicsCaptureAPI](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WindowCapture/WinRT_WindowsGraphicsCaptureAPI)
+    - [WinRTのWindowsGraphicsCaptureAPI](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/WinRT_WindowsGraphicsCapture)
 
-    - [DirectXの共有テクスチャ](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WindowCapture/SharedTexture)
+    - [DirectXの共有テクスチャ](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SharedTexture)
 
-    - [DirectXのオフスクリーンレンダリング](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WindowCapture/OffscreenRendering)
+    - [DirectXのオフスクリーンレンダリング](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/OffscreenRendering)
 
-    - [MediaFoundationの仮想カメラ起動](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WindowCapture/StartMFVCam)
+    - [MediaFoundationの仮想カメラ起動](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/StartMFVCam)
 
 - NM_WCVCam_DSの解説
 
-    - [DirectShowの仮想カメラ](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WCVCam_DS/DirectShowVirtualCamera)
+    - [DirectShowの仮想カメラ](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/DirectShowVirtualCamera)
 
-    - [コンピュートシェーダを用いて、共有テクスチャから映像サンプルを取得する](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WCVCam_DS/SamplingWithComputeShader)
+    - [コンピュートシェーダを用いて、共有テクスチャから映像サンプルを取得する](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SamplingWithComputeShader)
 
 - NM_WCVCam_MFの解説
 
-    - [MediaFoundationの仮想カメラ](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WCVCam_MF/MediaFoundationVirtualCamera)
+    - [MediaFoundationの仮想カメラ](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/MediaFoundationVirtualCamera)
 
