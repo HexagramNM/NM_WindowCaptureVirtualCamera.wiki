@@ -75,7 +75,7 @@ if (ConvertStringSecurityDescriptorToSecurityDescriptor(
 
 テクスチャを他プロセスで共有するためには`IDXGIResource1`の`CreateSharedHandle`メソッドを呼び出し、共有ハンドルを作成する必要があります。その際にハンドルにつける名前と権限に注意が必要です。
 
-権限については、LocalServiceが動かすプロセスでテクスチャの読み取りができるように、`SECURITY_ATTRIBUTES`の設定が必要で、設定されたものを`CreateSharedHandle`の引数に渡す必要があります。
+権限については、LocalServiceが動かすプロセスでテクスチャの読み取りができるように、`SECURITY_ATTRIBUTES`の設定が必要です。設定されたものを`CreateSharedHandle`の引数に渡す必要があります。
 - [WIA セキュリティおよびセキュリティ記述子](https://learn.microsoft.com/ja-jp/windows-hardware/drivers/image/wia-security-and-security-descriptors)
 - [Windowsのセキュリティ設定を記述するSDDL文字列とは？](https://atmarkit.itmedia.co.jp/ait/articles/0603/25/news016.html)
 
@@ -114,7 +114,7 @@ mutex->ReleaseSync(MUTEX_KEY);
 
 [IDXGIKeyedMutex インターフェイス (dxgi.h)](https://learn.microsoft.com/ja-jp/windows/win32/api/dxgi/nn-dxgi-idxgikeyedmutex)
 
-`IDXGIKeyedMutex`の`AcquireSync`メソッドと`ReleaseSync`メソッドの間は他プロセスにテクスチャにアクセスされないことが保証されます。`ReleaseSync`に渡された値が、次にテクスチャにアクセスするために`AcquireSync`を呼び出す際に必要となる鍵の値となります。プロセスごとに鍵となる値を変えることで呼び出される順番の制御もできるようですが、単に排他処理を行えれば良いので、同じ値を鍵に使用しています。
+`IDXGIKeyedMutex`の`AcquireSync`メソッドと`ReleaseSync`メソッドの間は他プロセスがテクスチャにアクセスしないことが保証されます。`ReleaseSync`に渡された値は、次にテクスチャにアクセスしようと`AcquireSync`を呼び出す際に必要となる鍵の値となります。プロセスごとに鍵となる値を変えることで呼び出される順番の制御もできるようですが、単に排他処理を行えれば良いので、同じ値を鍵に使用しています。
 
 
 <br>
