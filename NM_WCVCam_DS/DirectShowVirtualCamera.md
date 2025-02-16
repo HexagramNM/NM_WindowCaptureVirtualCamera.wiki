@@ -46,7 +46,7 @@ CFactoryTemplate g_Templates[] = {
 
 <br>
 
-DirectShowのソースフィルタのサンプルでは、dllをレジストリに登録する`DllRegisterServer`関数で`AMovieDllRegisterServer2(TRUE);`のみを呼び出すものが多いです。しかし、これだけだとWebカメラなどが含まれる`Video Capture Sources`のカテゴリに登録されず、カメラとして認識されません。
+DirectShowのソースフィルタのサンプルでは、dllをレジストリに登録する`DllRegisterServer`関数で`AMovieDllRegisterServer2(TRUE);`のみを呼び出すものが多いです。しかし、これだけだとWebカメラなどが含まれる`Video Capture Sources`のカテゴリに仮想カメラが登録されず、カメラとして認識されません。
 
 以下のように、FilterMapper2の`RegisterFilter`メソッドを用いて、仮想カメラのクラスID`CLSID_NM_WCVCam_DS`がカテゴリ`CLSID_VideoInputDeviceCategory`に紐づくよう登録する必要があります。
 
