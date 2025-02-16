@@ -6,11 +6,11 @@ MediaFoundationというWindows用のビデオや音声周りのフレームワ�
 
     - Windows11のみのサポートで、Windows10やそれ以前の古いWindowsでは使用できない。
 
-- LocalServiceとして実行されるFrameServer上で仮想カメラの処理が動く
+- 仮想カメラの処理はFrameServerのプロセス上で動作する
 
     - FrameServerのプロセスでdllが使用できれば良いため、x64版のdllだけ作っておけばよい。
 
-    - LocalServiceの権限が弱いため、あらかじめdllファイルや親のフォルダのアクセス権を設定しておく必要がある。
+    - LocalServiceのアカウントでプロセスが実行される。LocalServiceの権限が弱いため、あらかじめdllファイルや親のフォルダのアクセス権を設定しておく必要がある。
 
         - 具体的には`Users`に対して、「読み取りと実行」の権限が必要
 
@@ -35,7 +35,7 @@ MediaFoundationの仮想カメラでは[`NM_WCVCam_MF/dllmain.cpp`](https://gith
 
 - `MediaSource` (`IMFMediaSource`などを継承): メディアソース周りの設定を行い、`MediaStream`のインスタンスを生成。
 
-- `MediaStream` (`IMFMediaStream`などを継承): メディアストリームや映像形式周りの設定を行い、`FrameGenerator`の陰スタンを生成。この`RequestSample`メソッドで`FrameGenerator`からの映像サンプルを映像として渡している。
+- `MediaStream` (`IMFMediaStream`などを継承): メディアストリームや映像形式周りの設定を行い、`FrameGenerator`のインスタンスを生成。この`RequestSample`メソッドで`FrameGenerator`からの映像サンプルを映像として渡している。
 
 - `FrameGenerator` (独自クラス): 仮想カメラに渡す映像サンプル`IMFSample`を作る。
 
@@ -91,7 +91,7 @@ device->CreateTexture2D(&bufferTextureDesc, 0, _bufferTexture.put());
 
 ### `IMFTransform`の作成
 
-元の実装では、1ピクセルにつきBGRAの32ビット使用するフォーマットをNV12という1ピクセルにつき12ビット使用するフォーマットに変換する処理を`IMFTransform`で行っておりました。この処理は`NM_WCVCam_MF`でも使用しています。
+元の実装では`IMFTransform`を使用して、1ピクセルにつきBGRAの32ビット使用するフォーマットをNV12という1ピクセルにつき12ビット使用するフォーマットに変換しています。この処理は`NM_WCVCam_MF`でも使用しています。
 
 この`IMFTransform`は内部でDirectXの機能を用いて処理するためか、DirectXのデバイスマネージャ（`IMFDXGIDeviceManager`）と紐づけておく必要があります。このデバイスマネージャで複数スレッドからDirectXのデバイスを使用できるようになります。以下のコードで作成することができます。
 
@@ -155,7 +155,7 @@ HRESULT FrameGenerator::SetupNV12Converter()
 
 ### 共有テクスチャの取得
 
-DirectXのデバイスの`OpenSharedResourceByName`メソッドで共有テクスチャを取得できます。詳しくは[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WindowCapture/SharedTexture#共有テクスチャの取得)をご覧ください。
+DirectXのデバイスの`OpenSharedResourceByName`メソッドで共有テクスチャを取得できます。詳しくは[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SharedTexture#共有テクスチャの取得)をご覧ください。
 
 ```C++
 RETURN_IF_FAILED(_dxDevice->OpenSharedResourceByName(
