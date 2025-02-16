@@ -72,7 +72,8 @@ WindowCaptureAPIにはウィンドウを選択するピッカーの機能があ�
 
 キャプチャの対象から特定のウィンドウを外すこともできます。`SetWindowDisplayAffinity`関数で、ウィンドウに`WDA_EXCLUDEFROMCAPTURE`フラグを指定します。こうすることで、ピッカーからもそのウィンドウが除外されます。
 
-※余談ですが、ピッカーに紐づけているウィンドウはフォアグラウンドにある状態である必要があります。NM_WindowCaputureVirtualCameraでは、ピッカーを開く処理を起動するためにGUIのボタンを押しているので、すでにフォアグラウンドにあります。コード内で新たにウィンドウを作成する場合は、デフォルトではフォアグラウンドになっていないので、一度最小化してから復元し、フォアグラウンド化する必要があります。
+> [!NOTE]
+> ピッカーに紐づけているウィンドウはフォアグラウンドにある状態である必要があります。NM_WindowCaputureVirtualCameraでは、ピッカーを開く処理を起動するためにGUIのボタンを押しているので、すでにフォアグラウンドにあります。コード内で新たにウィンドウを作成する場合は、デフォルトではフォアグラウンドになっていないので、一度最小化してから復元し、フォアグラウンド化する必要があります。
 
 
 ### ウィンドウハンドルから直接作成する
@@ -129,7 +130,7 @@ void NM_WindowCapture::ChangeWindow()
 }
 ```
 
-最初にFramePoolを`CreateFreeThreaded`で作成します。1で作成した`IDirect3DDevice`を引数に渡します。次にそのFramePoolに`FrameArrived`イベントを設定します。最後にFramePoolからCaptureSessionを作成し、そのCaptureSessionでのキャプチャを開始します。CaptureSessionの作成時に2で取得、作成した`GraphicsCaptureItem`を引数で渡します。
+最初にFramePoolを`CreateFreeThreaded`で作成します。その際に1で作成した`IDirect3DDevice`を引数に渡します。次にそのFramePoolに`FrameArrived`イベントを設定します。最後にFramePoolからCaptureSessionを作成し、そのCaptureSessionでのキャプチャを開始します。CaptureSessionの作成時に2で取得、作成した`GraphicsCaptureItem`を引数に渡します。
 
 
 ## 4. イベント`FrameArrived`でキャプチャしたウィンドウの取得
@@ -187,7 +188,7 @@ void NM_WindowCapture::OnFrameArrived(Direct3D11CaptureFramePool const& sender,
 
 ウィンドウの映像がキャプチャされる度、`FrameArrived`イベントに設定されたメソッドが呼び出されます。イベントの引数から現在のウィンドウのサイズやキャプチャされた画像のテクスチャを取得できます。ここで取得されたテクスチャはDirectXの描画に使用できます。
 
-ウィンドウサイズが変化した場合は、FramePoolの`Recreate`メソッドを呼び出すことで、変化したサイズに合わせて次のフレーム以降がキャプチャされるようになります。
+ウィンドウサイズが変化した場合は、FramePoolの`Recreate`メソッドを呼び出します。これにより変化したサイズに合わせて、以降のフレームがキャプチャされるようになります。
 
 
 <br>
