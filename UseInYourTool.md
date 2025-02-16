@@ -74,3 +74,5 @@ NM_WindowCaptureVirutalCameraに含まれるコードは別ツールの開発に
     ```
     icacls NM_WCVCam_MF.dll /remove:g BUILTIN\Users
     ```
+
+[戻る](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/Home)

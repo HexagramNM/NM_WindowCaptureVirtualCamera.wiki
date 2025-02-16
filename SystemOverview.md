@@ -101,3 +101,5 @@ NM_WindowCaptureVirtualCameraは以下の4つから構成されており、図�
 
         - ウィンドウキャプチャのタイミングでオフスクリーンレンダリングする場合は、取得されたテクスチャをそのままオフスクリーンレンダリングで使用すればよく、
         あらかじめ大きなテクスチャを作成する必要はなくなった。結果として、キャプチャできるウィンドウサイズの制限を回避できるようになった。
+
+[戻る](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/Home)
