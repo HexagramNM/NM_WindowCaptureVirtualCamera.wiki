@@ -2,7 +2,7 @@
 
 WinRTのWindows.Graphics.Captureでキャプチャしたウィンドウの画像をテクスチャとして取得しているので、これを共有テクスチャに書き込みます。DirectXでは基本的にポリゴンを画面（スクリーン）に描画しますが、今回は画面に描画せず、テクスチャに描画します。このことから、今回の手法は **オフスクリーンレンダリング** と呼ばれます。
 
-このオフスクリーンレンダリングではDirectXのデバイス、デバイスコンテキストを使用します。詳細は[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WindowCapture/WinRT_WindowsGraphicsCaptureAPI)をご覧ください。以降のコードでは、デバイスは`_dxDevice`、デバイスコンテキストは`_dxDeviceContext`の変数に入っているものとします。
+このオフスクリーンレンダリングではDirectXのデバイス、デバイスコンテキストを使用します。詳細は[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/WinRT_WindowsGraphicsCapture)をご覧ください。以降のコードでは、デバイスは`_dxDevice`、デバイスコンテキストは`_dxDeviceContext`の変数に入っているものとします。
 
 コードの詳細（変数の型など）については[`NM_WindowCapture/NM_WindowCapture.h`](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/blob/main/NM_WindowCapture/NM_WindowCapture.h)や[`NM_WindowCapture/NM_WindowCapture.cpp`](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/blob/main/NM_WindowCapture/NM_WindowCapture.cpp)をご覧ください。
 
@@ -25,16 +25,16 @@ WinRTのWindows.Graphics.Captureでキャプチャしたウィンドウの画像
 
 それぞれの関係を図示すると以下のような感じになります。（イメージで描いているので、少々厳密性に欠けるところはありますが）
 
-![OffscreenRenderingFlow.jpg](../Assets/OffscreenRenderingFlow.jpg)
+![OffscreenRenderingFlow.jpg](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/Assets/OffscreenRenderingFlow.jpg)
 
 ### キャプチャしたウィンドウのテクスチャ
 
-WinRTのWindows.Graphics.Captureで取得してきたキャプチャしたウィンドウのテクスチャです。取得方法については[WinRTのWindowsGraphicsCaptureAPI](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WindowCapture/WinRT_WindowsGraphicsCaptureAPI)をご覧ください。`ID3D11Texture2D`のポインタとして取得できるはずです。
+WinRTのWindows.Graphics.Captureで取得してきたキャプチャしたウィンドウのテクスチャです。取得方法については[WinRTのWindowsGraphicsCaptureAPI](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/WinRT_WindowsGraphicsCapture)をご覧ください。`ID3D11Texture2D`のポインタとして取得できるはずです。
 
 
 ### 描画先となる共有テクスチャ
 
-[DirectXの共有テクスチャ](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/NM_WindowCapture/SharedTexture)にあるように、あらかじめ共有テクスチャを作成しておく必要があります。
+[DirectXの共有テクスチャ](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SharedTexture)にあるように、あらかじめ共有テクスチャを作成しておく必要があります。
 
 
 ### レンダーターゲットビュー
@@ -56,7 +56,7 @@ _dxDevice->CreateRenderTargetView(_sharedCaptureWindowTexture.get(),
 
 <br>
 
-デバイスコンテキストへの設定はオフスクリーンレンダリングを行う度に必要があります。共有テクスチャは他のプロセスでも使われ、占有できないためです。最後にデバイスコンテキストにあるレンダーターゲットビューの設定も解除する必要があります。
+デバイスコンテキストへの設定はオフスクリーンレンダリングを行う度に必要です。共有テクスチャは他のプロセスでも使われ、占有できないためです。最後にデバイスコンテキストにあるレンダーターゲットビューの設定も解除する必要があります。
 
 ```C++
 // デバイスコンテキストにレンダーターゲットビューを設定
@@ -73,7 +73,7 @@ _dxDeviceContext->OMSetRenderTargets(0, nullptr, nullptr);
 
 描画で使用するテクスチャを登録するものです。登録することで、後述のシェーダからテクスチャの色情報にアクセスできるようになります。
 
-キャプチャしたウィンドウのテクスチャは毎フレーム異なるため、このシェーダリソースビューの作成とデバイスコンテキストへの設定はオフスクリーンレンダリングの度に行う必要があります。
+キャプチャしたウィンドウのテクスチャは毎フレーム異なるため、このシェーダリソースビューの作成とデバイスコンテキストへの設定はオフスクリーンレンダリングを行う度に必要です。
 
 ```C++
 // シェーダリソースビューの作成
@@ -147,7 +147,7 @@ const char* hlslOffscreenRenderingCode =
 
 ポリゴンの頂点を格納する頂点バッファと頂点シェーダを紐づけるためのものです。
 
-入力レイアウトの作成や設定は最初に一度行う必要があります。シェーダを変更する場合は再作成や再設定が必要です。
+入力レイアウトの作成や設定は最初に一度行う必要があります。シェーダを変更する場合は再度、作成や設定が必要です。
 
 ```C++
 // "POSITION"や"TEXUV"はSpriteShader.hlslのVS関数がとる、引数のラベル
