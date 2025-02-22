@@ -12,7 +12,7 @@ C++で実装した関数をDLLから呼び出せるように公開する場合�
 
 C++の処理でインスタンスの生成のために確保されたメモリは、C#上ではアンマネージドメモリとして扱われ、ガベージコレクションの対象外になります。そのため、 **生成したインスタンスは使用しなくなったタイミングで明示的に破棄、メモリ解放する必要があります。**
 
-コードの詳細は[NM_WindowCapture/NM_WindowCaptureAPI.h](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/blob/main/NM_WindowCapture/NM_WindowCaptureAPI.h)や[NM_WindowCapture/NM_WindowCaptureAPI.cpp](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/blob/main/NM_WindowCapture/NM_WindowCaptureAPI.cpp)をご覧ください。
+コードの詳細は[`NM_WindowCapture/NM_WindowCaptureAPI.h`](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/blob/main/NM_WindowCapture/NM_WindowCaptureAPI.h)や[`NM_WindowCapture/NM_WindowCaptureAPI.cpp`](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/blob/main/NM_WindowCapture/NM_WindowCaptureAPI.cpp)をご覧ください。
 
 ```C++
 // クラスのインスタンスを生成し、そのポインタを返す関数の例
@@ -54,7 +54,7 @@ C#でdll内の処理を呼び出すためにはstaticクラス（NM_WindowCaptur
 
 `NM_WindowCapture`クラスでは他のC#コードでdllの関数を呼び出せるよう、`NativeMethods`クラスにある対応するメソッドを呼び出すメソッドを用意する必要があります。少し面倒な構成ですが、`NativeMethods`を用意しないとVisual Studio側のコード分析で[警告](https://learn.microsoft.com/ja-jp/dotnet/fundamentals/code-analysis/quality-rules/ca1060?view=vs-2017)が出てしまいます。
 
-コードの詳細は[NM_WindowCaptureVirtualCamera/NM_WindowCapture.cs](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/blob/main/NM_WindowCaptureVirtualCamera/NM_WindowCapture.cs)をご覧ください。以下の例はわかりやすくするために、一部のコードを省略しています。
+コードの詳細は[`NM_WindowCaptureVirtualCamera/NM_WindowCapture.cs`](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/blob/main/NM_WindowCaptureVirtualCamera/NM_WindowCapture.cs)をご覧ください。以下の例はわかりやすくするために、一部のコードを省略しています。
 
 ```C#
 namespace NM_WindowCaptureVirtualCamera
@@ -114,3 +114,7 @@ C++のクラスのポインタ（例：`NM_WindowCapture*`）やウィンドウ�
 ```C#
 var helper = new System.Windows.Interop.WindowInteropHelper(this);
 ```
+
+<br>
+
+[戻る](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/Home)

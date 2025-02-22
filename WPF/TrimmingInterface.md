@@ -7,7 +7,7 @@
 
 ## 最終的なxamlコード（OpacityMaskを使用する方法）
 
-詳細のコードは`NM_WindowCaptureVirtualCamera/MainWindow.xaml`(https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/blob/main/NM_WindowCaptureVirtualCamera/MainWindow.xaml)をご覧ください。
+詳細のコードは[`NM_WindowCaptureVirtualCamera/MainWindow.xaml`](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/blob/main/NM_WindowCaptureVirtualCamera/MainWindow.xaml)をご覧ください。
 
 ```xml
 <Viewbox Margin="10,10,170,60" Stretch="Uniform">
@@ -45,3 +45,7 @@ WPF上でマウスによる操作があった場合、`rectangle_range`のサイ
 最初は単純に、描画範囲外のところに4枚の灰色半透明に塗りつぶした長方形を配置することで対応するつもりでした。
 
 しかしこの場合、それらの長方形で重なりがあると、重なった部分だけ色が濃くなってしまいました。また、重なりや抜けが無いように長方形を配置しても、境界のところが灰色半透明に塗りつぶされず、細い線が見えてしまいました。そのため、上記のようにOpacityMaskを用いる方法で対応することになりました。
+
+<br>
+
+[戻る](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/Home)

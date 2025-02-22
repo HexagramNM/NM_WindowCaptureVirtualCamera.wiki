@@ -15,5 +15,5 @@
 - WPF側の解説
     - [WPFDXInteropの使い方](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/WPFDXInterop)
     - [C#でdllの関数を呼び出す](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/UseDLLInCSharp)
-    - [トリミング設定用画面の作り方](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/TrimmingInferface)
+    - [トリミング設定用画面の作り方](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/TrimmingInterface)
     

@@ -135,3 +135,7 @@ void NM_WindowCapture::CopyCapturePreviewToDXGIResource(void* resourcePtr)
         _capturePreviewTexture.get(), 0, &range);
 }
 ```
+
+<br>
+
+[戻る](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/Home)
