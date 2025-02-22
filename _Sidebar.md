@@ -12,4 +12,8 @@
     - [コンピュートシェーダを用いて、共有テクスチャから映像サンプルを取得する](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SamplingWithComputeShader)
 - NM_WCVCam_MFの解説
     - [MediaFoundationの仮想カメラ](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/MediaFoundationVirtualCamera)
+- WPF側の解説
+    - [WPFDXInteropの使い方](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/WPFDXInterop)
+    - [C#でdllの関数を呼び出す](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/UseDLLInCSharp)
+    - [トリミング設定用画面の作り方](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/TrimmingInferface)
     

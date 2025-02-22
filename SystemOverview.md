@@ -22,28 +22,36 @@ NM_WindowCaptureVirtualCameraは以下の4つから構成されており、図�
         - キャプチャされるウィンドウのプレビュー表示
         - トリミングのパラメタの設定
         - マウスカーソルをキャプチャするかの設定
-        - NM_WCVCam_MFの開始、終了
+        - 仮想カメラの開始、終了操作
         - 仮想カメラに送る共有テクスチャの操作（共有状態や左右反転）
 
 - **NM_WindowCapture**
     - WinRTのWindowsGraphicsCapture APIを使用したウィンドウピッカー処理、ウィンドウキャプチャ処理
-        - 参考：[WinRTのWindowsGraphicsCaptureAPIでキャプチャしたウィンドウをDirectShowで自作した仮想カメラに映そう](https://qiita.com/HexagramNM/items/8493350d40608433421c)
+        - [解説](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/WinRT_WindowsGraphicsCapture)
+        - 関連Qiita記事：[WinRTのWindowsGraphicsCaptureAPIでキャプチャしたウィンドウをDirectShowで自作した仮想カメラに映そう](https://qiita.com/HexagramNM/items/8493350d40608433421c)
     - キャプチャされたウィンドウの位置調整、トリミング処理（DirectXで共有テクスチャにオフスクリーンレンダリングしています。）
-        - 参考：[DirectXとMediaFoundation仮想カメラとの効率の良い連携](https://qiita.com/HexagramNM/items/66895f843d12e4ebd203)
+        - [オフスクリーンレンダリングの解説](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/OffscreenRendering)
+        - 関連Qiita記事：[DirectXとMediaFoundation仮想カメラとの効率の良い連携](https://qiita.com/HexagramNM/items/66895f843d12e4ebd203)
     - DirectXの共有テクスチャとして、キャプチャされたウィンドウを仮想カメラに共有
-        - 参考：[DirectXでテクスチャを別プロセスに共有する](https://qiita.com/HexagramNM/items/5fa74f59f0b7bb4b80e9)
+        - [解説](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SharedTexture)
+        - 関連Qiita記事：[DirectXでテクスチャを別プロセスに共有する](https://qiita.com/HexagramNM/items/5fa74f59f0b7bb4b80e9)
+    - NM_WCVCam_MFの開始、終了
+        - [解説](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/StartMFVCam)
 
 - **NM_WCVCam_DS**
     - NM_WindowCaptureから共有されたDirectXの共有テクスチャを取得
     - DirectShowの仮想カメラの仕組みで共有テクスチャにあるキャプチャウィンドウを映像のサンプルとして送信
-        - DirectShow仮想カメラに関する記事：[DirectShowで仮想カメラを自作しよう](https://qiita.com/HexagramNM/items/2311f025f3af758c83a0)
+        - [解説](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/DirectShowVirtualCamera)
+        - 関連Qiita記事：[DirectShowで仮想カメラを自作しよう](https://qiita.com/HexagramNM/items/2311f025f3af758c83a0)
     - 共有テクスチャから映像サンプルを取り出す際に、Compute Shaderで効率よくデータを取り出す
-        - 参考：[ComputeShaderでの最適化例: DirectShowの仮想カメラ](https://qiita.com/HexagramNM/items/b75ca3894b88bdaf1c0b)
+        - [解説](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SamplingWithComputeShader)
+        - 関連Qiita記事：[ComputeShaderでの最適化例: DirectShowの仮想カメラ](https://qiita.com/HexagramNM/items/b75ca3894b88bdaf1c0b)
 
 - **NM_WCVCam_MF**
     - NM_WindowCaptureから共有されたDirectXの共有テクスチャを取得
     - MediaFoundationの仮想カメラの仕組みで共有テクスチャにあるキャプチャウィンドウを映像のサンプルとして送信
-        - MediaFoundation仮想カメラに関する記事：[MediaFoundationの仮想カメラで、キャプチャしたウィンドウを映してみた](https://qiita.com/HexagramNM/items/52f5442f26dce89d3502)
+        - [解説](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/MediaFoundationVirtualCamera)
+        - 関連Qiita記事：[MediaFoundationの仮想カメラで、キャプチャしたウィンドウを映してみた](https://qiita.com/HexagramNM/items/52f5442f26dce89d3502)
 
 ## 昔に書いたQiita記事の内容からの変更点
 

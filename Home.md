@@ -2,7 +2,6 @@
 
 このWikiではNM_WindowCaputureVirtualCameraをライブラリとして使用する方法や、関連する仮想カメラやウィンドウキャプチャの知見をまとめています。
 
-現在工事中です。今後ページを増やしていく予定です。
 
 ## 目次
 
@@ -32,3 +31,10 @@
 
     - [MediaFoundationの仮想カメラ](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/MediaFoundationVirtualCamera)
 
+- WPF側の解説
+
+    - [WPFDXInteropの使い方](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/WPFDXInterop)
+
+    - [C#でdllの関数を呼び出す](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/UseDLLInCSharp)
+
+    - [トリミング設定用画面の作り方](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/TrimmingInferface)
