@@ -48,7 +48,11 @@ MediaFoundationの仮想カメラでは[`NM_WCVCam_MF/dllmain.cpp`](https://gith
 
 ### DirectXのデバイスやデバイスコンテキストの作成
 
-共有テクスチャの取得やテクスチャのコピーを行うため、DirectXのデバイスやデバイスコンテキストを作成しています。
+共有テクスチャの取得やテクスチャのコピーを行うため、DirectXのデバイスやデバイスコンテキストを作成しています。共有テクスチャを送信するプロセスと同じGPU（DirectXのデバイス）を使用する必要があります。そのため、DXGIの機能でDirectXのデバイスを列挙し、各デバイスから共有テクスチャの取得を試みています。共有テクスチャの取得ができたDirectXのデバイスを以降で使用しています。
+
+DirectShowの仮想カメラでも同様のことをやっているので、詳細は[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/GetDXDeviceWithSharedTexture)をご覧ください。
+
+共有テクスチャは、DirectXのデバイスの`OpenSharedResourceByName`メソッドで取得できます。詳しくは[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SharedTexture#共有テクスチャの取得)をご覧ください。
 
 ```C++
 UINT createDeviceFlags = D3D11_CREATE_DEVICE_BGRA_SUPPORT;
@@ -57,14 +61,45 @@ createDeviceFlags |= D3D11_CREATE_DEVICE_VIDEO_SUPPORT;
 createDeviceFlags |= D3D11_CREATE_DEVICE_DEBUG;
 #endif
 
+wil::com_ptr_nothrow<IDXGIFactory1> factory;
+wil::com_ptr_nothrow<IDXGIAdapter1> adapter;
 wil::com_ptr_nothrow<ID3D11Device> device;
 D3D_FEATURE_LEVEL d3dFeatures[7] = {
     D3D_FEATURE_LEVEL_11_1
 };
 
-RETURN_IF_FAILED(D3D11CreateDevice(nullptr, D3D_DRIVER_TYPE_HARDWARE,
-    nullptr, createDeviceFlags, d3dFeatures, 1, D3D11_SDK_VERSION,
-    device.put(), nullptr, _dxDeviceContext.put()));
+UINT adapterIdx = 0;
+HRESULT hr = S_OK;
+RETURN_IF_FAILED(CreateDXGIFactory1(IID_PPV_ARGS(factory.put())));
+while (factory->EnumAdapters1(adapterIdx, adapter.put()) != DXGI_ERROR_NOT_FOUND) 
+{
+    hr = D3D11CreateDevice(adapter.get(), D3D_DRIVER_TYPE_UNKNOWN,
+        nullptr, createDeviceFlags, d3dFeatures, 1, D3D11_SDK_VERSION,
+        device.put(), nullptr, _dxDeviceContext.put());
+    if (hr != S_OK) {
+        adapterIdx++;
+        continue;
+    }
+
+    hr = device->QueryInterface(IID_PPV_ARGS(_dxDevice.put()));
+    if (hr != S_OK) {
+        adapterIdx++;
+        continue;
+    }
+
+    // キャプチャウィンドウの共有テクスチャをハンドルから取得。
+    hr = _dxDevice->OpenSharedResourceByName(
+        SHARED_CAPTURE_WINDOW_TEXTURE_PATH, DXGI_SHARED_RESOURCE_READ,
+        IID_PPV_ARGS(_sharedCaptureWindowTexture.put()));
+    if (hr != S_OK) {
+        adapterIdx++;
+        continue;
+    }
+
+    break;
+}
+
+RETURN_IF_FAILED(hr);
 ```
 
 
@@ -125,12 +160,10 @@ HRESULT FrameGenerator::SetupNV12Converter()
 
     wil::com_ptr_nothrow<IMFAttributes> atts;
     RETURN_IF_FAILED(_converter->GetAttributes(&atts));
-    TraceMFAttributes(atts.get(), L"VideoProcessorMFT");
 
     MFT_OUTPUT_STREAM_INFO info{};
     RETURN_IF_FAILED(_converter->GetOutputStreamInfo(0, &info));
-    WINTRACE(L"FrameGenerator::EnsureRenderTarget CLSID_VideoProcessorMFT flags:0x%08X size:%u alignment:%u", info.dwFlags, info.cbSize, info.cbAlignment);
-
+    
     wil::com_ptr_nothrow<IMFMediaType> inputType;
     RETURN_IF_FAILED(MFCreateMediaType(&inputType));
     inputType->SetGUID(MF_MT_MAJOR_TYPE, MFMediaType_Video);
@@ -150,17 +183,6 @@ HRESULT FrameGenerator::SetupNV12Converter()
 
     return S_OK;
 }
-```
-
-
-### 共有テクスチャの取得
-
-DirectXのデバイスの`OpenSharedResourceByName`メソッドで共有テクスチャを取得できます。詳しくは[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SharedTexture#共有テクスチャの取得)をご覧ください。
-
-```C++
-RETURN_IF_FAILED(_dxDevice->OpenSharedResourceByName(
-    SHARED_CAPTURE_WINDOW_TEXTURE_PATH, DXGI_SHARED_RESOURCE_READ,
-    IID_PPV_ARGS(_sharedCaptureWindowTexture.put())));
 ```
 
 

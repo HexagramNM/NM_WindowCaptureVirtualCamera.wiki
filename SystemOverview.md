@@ -40,6 +40,7 @@ NM_WindowCaptureVirtualCameraは以下の4つから構成されており、図�
 
 - **NM_WCVCam_DS**
     - NM_WindowCaptureから共有されたDirectXの共有テクスチャを取得
+        - [解説](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/GetDXDeviceWithSharedTexture)
     - DirectShowの仮想カメラの仕組みで共有テクスチャにあるキャプチャウィンドウを映像のサンプルとして送信
         - [解説](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/DirectShowVirtualCamera)
         - 関連Qiita記事：[DirectShowで仮想カメラを自作しよう](https://qiita.com/HexagramNM/items/2311f025f3af758c83a0)

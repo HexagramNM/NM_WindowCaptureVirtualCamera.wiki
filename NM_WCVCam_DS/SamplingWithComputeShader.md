@@ -47,7 +47,7 @@ NM_WindowCaptureで作成している、キャプチャしたウィンドウ画�
 
 入力となる共有テクスチャをコンピュートシェーダに紐づけるためのものです。
 
-シェーダリソースビューの作成やデバイスコンテキストへの設定は、コンピュートシェーダを実行する度に行います。これはウィンドウキャプチャが起動しておらず、共有テクスチャを取得できない場合、"No Signal"と書かれたテクスチャに入力を切り替えることがあるためです。初回だけの実行だとこの切り替えができません。
+シェーダリソースビューの作成やデバイスコンテキストへの設定は、コンピュートシェーダを実行する度に行います。コンピュートシェーダ実行の度に、シェーダリソースビューをデバイスコンテキストに設定しないと、更新されたテクスチャが反映されず、映像が止まってしまいます。（シェーダリソースビューの作成はDirectXのデバイス設定時に一度行えば良さそうです。）
 
 - シェーダリソースビューの作成
 
@@ -70,7 +70,7 @@ _dxDeviceContext->CSSetShaderResources(0, 1, tempShaderResourceViewPtr);
 
 ### コンピュートシェーダ
 
-テクスチャを入力に、並列に計算処理を行うためのシェーダコードです。コンパイルは通常の頂点シェーダやピクセルシェーダと同じ要領で行います。コンパイルやデバイスコンテキストへの設定は最初に一度行う必要があります。
+テクスチャを入力に、並列に計算処理を行うためのシェーダコードです。コンパイルは通常の頂点シェーダやピクセルシェーダと同じ要領で行います。コンパイルやデバイスコンテキストへの設定はDirectXのデバイスを設定する際に一度行う必要があります。
 
 ```C++
 // hlslFormatterCode: コンピュートシェーダコードの文字列
@@ -126,7 +126,7 @@ const char* hlslFormatterCode =
 
   コンピュートシェーダ上でバッファを`RWByteAddressBuffer`でアクセスできるようにし、バイト単位でデータを書き込めるようにするための設定
 
-GPU上のバッファは最初に一度作成しておく必要があります。
+GPU上のバッファはDirectXのデバイスを設定する際に一度作成しておく必要があります。
 
 ```C++
 UINT bufferByteSize = VCAM_VIDEO_WIDTH * VCAM_VIDEO_HEIGHT * PIXEL_BYTE;
@@ -147,7 +147,7 @@ _dxDevice->CreateBuffer(&bufferDesc, nullptr, _gpuFormatterBuffer.put());
 
 GPU上のバッファはコンピュートシェーダで処理する際に、GPUの複数スレッドから読み書きが行われます。その際に競合なくGPU上のバッファにアクセスできるようにするためのものが、Unordered Access Viewです（[ドキュメント](https://learn.microsoft.com/ja-jp/windows/win32/direct3d11/typed-unordered-access-view-loads)）。ここでいうUnordered Accessというのは、複数スレッドから順序を問わずに読み書きのアクセスがされることを指すようです。
 
-このUnordered Access Viewの作成とデバイスコンテキストへの設定は最初に一度行う必要があります。
+このUnordered Access Viewの作成とデバイスコンテキストへの設定はDirectXのデバイスを設定する際に一度行う必要があります。
 
 ```C++
 // Unordered Access Viewの作成
@@ -171,7 +171,7 @@ _dxDeviceContext->CSSetUnorderedAccessViews(0, 1, uavs, initialCounts);
 
 GPU上のバッファはCPUからアクセスできません。逆にCPUからアクセス可能なバッファをシェーダの入出力に設定することはできません。そのため、GPU上のバッファとCPUからアクセス可能なバッファを両方作っておき、コンピュートシェーダでの処理後に、GPU上のバッファにあるデータをCPUからアクセス可能なバッファにコピーする流れとなります。
 
-CPUからアクセス可能なバッファの場合は、`CPUAccessFlags`を`D3D11_CPU_ACCESS_READ`にしておく必要があります。CPUからアクセス可能なバッファの作成は最初に一度行う必要があります。
+CPUからアクセス可能なバッファの場合は、`CPUAccessFlags`を`D3D11_CPU_ACCESS_READ`にしておく必要があります。CPUからアクセス可能なバッファの作成はDirectXのデバイスを設定する際に一度行う必要があります。
 
 ```C++
 UINT bufferByteSize = VCAM_VIDEO_WIDTH * VCAM_VIDEO_HEIGHT * PIXEL_BYTE;

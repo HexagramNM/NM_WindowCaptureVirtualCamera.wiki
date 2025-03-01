@@ -312,8 +312,13 @@ HRESULT NMVCamPin::FillBuffer(IMediaSample *pSample)
 
     // ここでpSampleDataにピクセルデータを入れることで、
     // 映像の1フレーム分の画像が送られ、仮想カメラ上で表示されます。
-    GetSharedTextureFromHandle();
-    GetSampleOnCaptureWindow(pSampleData);
+    if (_sharedCaptureWindowTexture) {
+        GetSampleOnCaptureWindow(pSampleData);
+    }
+    else {
+        CopyMemory((PVOID)pSampleData, (PVOID)_placeholderBitmapData,
+            VCAM_VIDEO_WIDTH * VCAM_VIDEO_HEIGHT * PIXEL_BYTE);
+    }
 
     const REFERENCE_TIME delta=_rtFrameLength;
     REFERENCE_TIME start_time=ref;

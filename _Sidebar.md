@@ -10,6 +10,7 @@
     - [MediaFoundationの仮想カメラ起動](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/StartMFVCam)
 - NM_WCVCam_DSの解説
     - [DirectShowの仮想カメラ](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/DirectShowVirtualCamera)
+    - [適切なGPU（DirectXデバイス）から共有テクスチャを取得する](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/GetDXDeviceWithSharedTexture)
     - [コンピュートシェーダを用いて、共有テクスチャから映像サンプルを取得する](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SamplingWithComputeShader)
 - NM_WCVCam_MFの解説
     - [MediaFoundationの仮想カメラ](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/MediaFoundationVirtualCamera)
