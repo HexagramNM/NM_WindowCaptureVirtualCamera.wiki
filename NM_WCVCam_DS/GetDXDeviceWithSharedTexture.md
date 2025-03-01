@@ -68,9 +68,9 @@ void NMVCamPin::FindDeviceAndGetSharedTexture(ID3D11Texture2D** sharedTexture)
 }
 ```
 
-DirectXのデバイスは`IDXGIFactory1`の機能を使用することで列挙できます。最初に`CreateDXGIFactory1`で`IDXGIFactory1`のインスタンスを作成し、そのインスタンスの`EnumAdapters1`メソッドを呼び出します。0から順に1ずつ値を増やして、このメソッドの第1引数に値を与えることで、全てのGPUを`ID3D11Adapter1`として走査することができます。走査が完了すると最終的に`EnumAdapters1`メソッドは`DXGI_ERROR_NOT_FOUND`を返します。
+DirectXのデバイスは`IDXGIFactory1`の機能を使用することで列挙できます。最初に`CreateDXGIFactory1`で`IDXGIFactory1`のインスタンスを作成し、そのインスタンスの`EnumAdapters1`メソッドを呼び出します。0から順に1ずつ値を増やして、このメソッドの第1引数に値を与えることで、全てのGPUを`IDXGIAdapter1`として走査することができます。走査が完了すると最終的に`EnumAdapters1`メソッドは`DXGI_ERROR_NOT_FOUND`を返します。
 
-この`ID3D11Adapter1`は`D3D11CreateDevice`に渡すことで、アダプタに紐づいたGPUを使用するDirectXのデバイスを取得できます。各アダプタで取得されたDirectXのデバイスで`OpenSharedResourceByName`を呼び出し、共有テクスチャの取得を試みます。エラーが発生せず、共有テクスチャを取得できた場合は、while文を抜けて、共有テクスチャを取得できたDirextXのデバイスを使用するようにしています。
+この`IDXGIAdapter1`は`D3D11CreateDevice`に渡すことで、アダプタに紐づいたGPUを使用するDirectXのデバイスを取得できます。各アダプタで取得されたDirectXのデバイスで`OpenSharedResourceByName`を呼び出し、共有テクスチャの取得を試みます。エラーが発生せず、共有テクスチャを取得できた場合は、while文を抜けて、共有テクスチャを取得できたDirextXのデバイスを使用するようにしています。
 
 共有テクスチャは、DirectXのデバイスの`OpenSharedResourceByName`メソッドで取得できます。詳しくは[こちら](https://github.com/HexagramNM/NM_WindowCaptureVirtualCamera/wiki/SharedTexture#共有テクスチャの取得)をご覧ください。
 
