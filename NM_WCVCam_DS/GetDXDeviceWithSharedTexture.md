@@ -37,6 +37,7 @@ void NMVCamPin::FindDeviceAndGetSharedTexture(ID3D11Texture2D** sharedTexture)
     }
     while (factory->EnumAdapters1(adapterIdx, adapter.put()) != DXGI_ERROR_NOT_FOUND)
     {
+        // adapterIdxのインデックスに割り当てられているアダプタに対して、デバイスを作成する
         hr = D3D11CreateDevice(adapter.get(), D3D_DRIVER_TYPE_UNKNOWN,
             nullptr, createDeviceFlags, d3dFeatures, 1, D3D11_SDK_VERSION,
             device.put(), nullptr, _dxDeviceContext.put());
@@ -53,6 +54,7 @@ void NMVCamPin::FindDeviceAndGetSharedTexture(ID3D11Texture2D** sharedTexture)
             continue;
         }
 
+        // 作成されたデバイスで共有テクスチャの取得を試み、成功した場合はそのDirectXのデバイスを以降使用する
         hr = _dxDevice->OpenSharedResourceByName(SHARED_CAPTURE_WINDOW_TEXTURE_PATH,
             DXGI_SHARED_RESOURCE_READ, IID_PPV_ARGS(sharedTexture));
         if (hr != S_OK)
@@ -66,7 +68,7 @@ void NMVCamPin::FindDeviceAndGetSharedTexture(ID3D11Texture2D** sharedTexture)
 }
 ```
 
-DirectXのデバイスは`IDXGIFactory1`の機能を使用することで列挙できます。最初に`CreateDXGIFactory1`で`IDXGIFactory1`のインスタンスを作成し、そのインスタンスの`EnumAdapters1`メソッドを呼び出します。0から順に1ずつ値を増やして、このメソッドの第1引数に値を与えることで全てのGPUを1つずつ、`ID3D11Adapter1`として列挙することができます。全てのGPUが列挙されると最終的に`EnumAdapters1`メソッドは`DXGI_ERROR_NOT_FOUND`を返します。
+DirectXのデバイスは`IDXGIFactory1`の機能を使用することで列挙できます。最初に`CreateDXGIFactory1`で`IDXGIFactory1`のインスタンスを作成し、そのインスタンスの`EnumAdapters1`メソッドを呼び出します。0から順に1ずつ値を増やして、このメソッドの第1引数に値を与えることで、全てのGPUを`ID3D11Adapter1`として走査することができます。走査が完了すると最終的に`EnumAdapters1`メソッドは`DXGI_ERROR_NOT_FOUND`を返します。
 
 この`ID3D11Adapter1`は`D3D11CreateDevice`に渡すことで、アダプタに紐づいたGPUを使用するDirectXのデバイスを取得できます。各アダプタで取得されたDirectXのデバイスで`OpenSharedResourceByName`を呼び出し、共有テクスチャの取得を試みます。エラーが発生せず、共有テクスチャを取得できた場合は、while文を抜けて、共有テクスチャを取得できたDirextXのデバイスを使用するようにしています。
 
